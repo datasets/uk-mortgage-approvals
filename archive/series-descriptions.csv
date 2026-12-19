@@ -1,0 +1,13 @@
+SERIES,DESCRIPTION
+LPMVTVX,Monthly number of total sterling approvals for house purchase to individuals seasonally adjusted
+LPMVTVU,Monthly number of total sterling approvals for house purchase to individuals not seasonally adjusted
+LPMB3C8,Monthly number of total sterling approvals for secured lending to individuals seasonally adjusted
+LPMB4B3,Monthly number of total sterling approvals for remortgaging to individuals seasonally adjusted
+LPMB3C2,Monthly values of total sterling approvals for house purchase to individuals (in sterling millions) not seasonally adjusted
+LPMVTVW,Monthly number of building societies' sterling approvals for house purchase to individuals seasonally adjusted
+LPMVTVJ,Monthly changes of total sterling net secured lending to individuals (in sterling millions) seasonally adjusted
+LPMVTVQ,Monthly value of total sterling approvals for secured lending to individuals (in sterling millions) seasonally adjusted
+
+DATE,LPMVTVX,LPMVTVU,LPMB3C8,LPMB4B3,LPMB3C2,LPMVTVW,LPMVTVJ,LPMVTVQ
+30 Sep 2026,53668,55499,107747,42522,13861,,3833,24913
+31 Oct 2026,54419,56488,102799,36849,14177,,3987,23918

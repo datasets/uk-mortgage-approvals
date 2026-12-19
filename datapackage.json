@@ -1,0 +1,155 @@
+{
+  "name": "uk-mortgage-approvals",
+  "title": "UK Mortgage Approvals, Monthly since 1993",
+  "description": "UK lenders approved 54,400 mortgages for house purchase in October 2026, about half the 104,000 a month of 2007. Approvals peaked at 132,800 in December 2003 and fell to 9,400 in May 2020, during the first lockdown. Monthly numbers of mortgage approvals for house purchase, remortgaging and all secured lending to individuals since 1993, from the Bank of England. Updated monthly.",
+  "keywords": [
+    "mortgages",
+    "mortgage approvals",
+    "housing market",
+    "remortgaging",
+    "Bank of England",
+    "united kingdom"
+  ],
+  "licenses": [
+    {
+      "name": "OGL-UK-3.0",
+      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "title": "Open Government Licence v3.0"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bank of England Database, Money and Credit: approvals of sterling secured lending to individuals (series LPMVTVX, LPMVTVU, LPMB4B3, LPMB3C8)",
+      "path": "https://www.bankofengland.co.uk/boeapps/database/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 75,
+    "gate": {
+      "resources": {
+        "uk-mortgage-approvals": {
+          "key": "month",
+          "dateField": "month",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "uk-mortgage-approvals",
+      "path": "data/uk-mortgage-approvals.csv",
+      "title": "UK mortgage approvals per month: house purchase, remortgaging and all secured lending, since April 1993",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month (YYYY-MM)."
+          },
+          {
+            "name": "house_purchase",
+            "type": "integer",
+            "description": "Number of approvals of sterling secured lending to individuals for house purchase, seasonally adjusted (Bank of England series LPMVTVX)."
+          },
+          {
+            "name": "house_purchase_nsa",
+            "type": "integer",
+            "description": "The same, not seasonally adjusted (LPMVTVU)."
+          },
+          {
+            "name": "remortgaging",
+            "type": "integer",
+            "description": "Number of approvals for remortgaging, seasonally adjusted (LPMB4B3). From October 1997."
+          },
+          {
+            "name": "all_secured",
+            "type": "integer",
+            "description": "Number of approvals for all secured lending to individuals (house purchase, remortgaging and other secured lending), seasonally adjusted (LPMB3C8). From October 1997."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "approvals",
+      "title": "UK mortgage approvals for house purchase are about half their level before the 2008 crash",
+      "description": "Number of mortgage approvals for house purchase per month, seasonally adjusted, thousands, since April 1993 (Bank of England, series LPMVTVX).",
+      "resources": [
+        "uk-mortgage-approvals"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "toDate(datum.month + '-01')",
+            "as": "d"
+          },
+          {
+            "calculate": "toNumber(datum.house_purchase)/1000",
+            "as": "k"
+          },
+          {
+            "calculate": "toNumber(datum.house_purchase)",
+            "as": "n"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 1.8,
+          "color": "#111827"
+        },
+        "encoding": {
+          "x": {
+            "field": "d",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y",
+              "tickCount": 12
+            }
+          },
+          "y": {
+            "field": "k",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                0,
+                140
+              ]
+            },
+            "axis": {
+              "title": "Approvals per month (thousands)"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "d",
+              "type": "temporal",
+              "format": "%b %Y",
+              "title": "Month"
+            },
+            {
+              "field": "n",
+              "type": "quantitative",
+              "format": ",",
+              "title": "Approvals"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
