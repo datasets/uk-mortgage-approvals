@@ -69,7 +69,7 @@
           {
             "name": "remortgaging",
             "type": "integer",
-            "description": "Number of approvals for remortgaging, seasonally adjusted (LPMB4B3). From October 1997."
+            "description": "Number of approvals for remortgaging with a different lender, seasonally adjusted (LPMB4B3). New deals with the same lender are not counted. From October 1997."
           },
           {
             "name": "all_secured",
